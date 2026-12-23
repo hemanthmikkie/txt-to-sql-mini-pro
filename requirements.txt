@@ -1,0 +1,8 @@
+google-genai>=2.25.0
+openai>=1.0.0
+pydantic>=2.0.0
+python-dotenv>=1.0.0
+sqlparse>=0.5.0
+streamlit>=1.40.0
+pandas>=2.2.0
+pytest>=8.0.0
