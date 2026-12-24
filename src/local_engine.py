@@ -362,10 +362,19 @@ def generate_local_grounded_sql(user_request: str, schema: DatabaseSchema) -> LL
         for part in re.findall(r"[A-Za-z0-9_]+", lit.lower()):
             literal_words.add(part)
 
+    # Check if an explicit aggregation metric synonym (e.g. spending/revenue) maps to a numeric column
+    wants_sum_early = bool(re.search(r"\b(total|sum|revenue|spending|sales)\b", q_lower))
+    has_numeric_col = any(
+        _is_numeric_col(c) and not c.is_primary_key and not c.name.lower().endswith("_id") and c.name.lower() != "id"
+        for t in schema.tables
+        for c in t.columns
+    )
+    metric_synonym_words = {"revenue", "spending", "sales"} if (wants_sum_early and has_numeric_col) else set()
+
     # Check for unknown domain nouns/columns not present in schema vocabulary
     unknown_concepts: list[str] = []
     for tok in tokens:
-        if tok in _STOPWORDS or tok in literal_words:
+        if tok in _STOPWORDS or tok in literal_words or tok in metric_synonym_words:
             continue
         if _singular(tok) in vocab or tok in vocab:
             continue

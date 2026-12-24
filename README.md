@@ -16,7 +16,8 @@ Business users often know what information they want from a database, but do not
 mini_pro/
 ├── app.py                   # Streamlit interactive web application
 ├── main.py                  # CLI entrypoint (--json, --verbose-json, --sqlite-db)
-├── requirements.txt         # Python dependencies
+├── workflow_steps.ipynb     # Step 1-11 LangChain LCEL implementation notebook
+├── requirements.txt         # Python dependencies (including langchain, langchain-google-genai, grandalf)
 ├── .env.example             # Sample environment variables template
 ├── .gitignore               # Excludes .env, caches, and local DB artifacts
 ├── src/
@@ -26,11 +27,13 @@ mini_pro/
 │   ├── sql_validator.py     # Deterministic sqlparse AST/token grounding & read-only guardrail
 │   ├── prompts.py           # Zero-assumption system & user prompt templates
 │   ├── local_engine.py      # Offline deterministic schema-grounded SQL engine
+│   ├── langchain_pipeline.py# LangChain 11-step LCEL workflow (init_chat_model, RunnableParallel, RunnableBranch)
 │   ├── generator.py         # Multi-provider TextToSQLGenerator (auto, local, Gemini, OpenAI-compatible)
 │   └── samples.py           # 6 built-in business datasets with SQLite seed data & trap prompts
 └── tests/
     ├── test_schema_parser.py
     ├── test_sql_validator.py
+    ├── test_langchain_pipeline.py
     └── test_generator.py
 ```
 

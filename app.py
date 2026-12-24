@@ -270,6 +270,11 @@ if result is not None:
         with st.expander("🛡️ Deterministic Schema Guardrail Report"):
             st.json(result.validation.model_dump())
 
+    with st.expander("🔗 LangChain 11-Step LCEL Workflow Graph (Grandalf)"):
+        from src.langchain_pipeline import get_workflow_ascii_diagram
+
+        st.code(get_workflow_ascii_diagram(), language="text")
+
     # Optional: Run against sample SQLite DB when active sample is loaded and dialect is SQLite-compatible
     if result.status == "success" and result.sql_query and active_sample is not None:
         if st.button("▶️ Execute Query on Sample In-Memory SQLite Data"):
